@@ -1,0 +1,18 @@
+# Build context is the parent folder so the image includes ../index.html.
+# CAR_KEY comes from .env next to this file (not committed).
+services:
+  ucdfs-live:
+    build: { context: .., dockerfile: server/Dockerfile, network: host }   # build-time DNS via the host
+    container_name: ucdfs-live
+    restart: unless-stopped
+    env_file: .env
+    dns: [1.1.1.1, 9.9.9.9]   # don't inherit whatever resolver the host had at start
+    ports: ["8787:8787"]
+    # USB drive. Long syntax with create_host_path=false: if the drive is not
+    # mounted, the container refuses to start instead of writing to /.
+    volumes:
+      - type: bind
+        source: /mnt/seagate/ucdfs-live
+        target: /data
+        bind: { create_host_path: false }
+    mem_limit: 128m

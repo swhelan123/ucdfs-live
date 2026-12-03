@@ -1,0 +1,9 @@
+# secrets and local state
+.env
+**/.env
+node_modules/
+data/
+
+# macOS
+.DS_Store
+._*
